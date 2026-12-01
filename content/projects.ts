@@ -22,7 +22,7 @@ export const projects: Project[] = [
     summary:
       "A private, offline language-model reader for structural drawings. A CV model finds the elements, code does the counting and measuring, and a fine-tuned 9B vision-language model reads the labels. Every answer is checked before an engineer sees it.",
     hero: {
-      src: "/images/llm/llm-reader.webp",
+      src: "/images/llm/llm-reader.svg",
       alt: "Diagram: drawing sheet, CV detector, deterministic code, fine-tuned Qwen 9B vision-language model and checked output, with agent workflows, fine-tuning, evaluation and feasibility work around it",
       caption: "Solution architecture. Client drawings never leave the company's offline server.",
       width: 1600,
