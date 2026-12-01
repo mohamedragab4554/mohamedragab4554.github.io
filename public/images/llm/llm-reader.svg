@@ -1,0 +1,75 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' fill='#0B1424'/>
+<text x='70' y='78' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='30' font-weight='700' fill='#E8EEF7'>Local LLM reader for structural drawings</text>
+<text x='70' y='112' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='19' fill='#93A4BD'>Offline server · no client data leaves the company · every answer checked before it reaches an engineer</text>
+<rect x='70' y='160' width='1460' height='330' rx='16' fill='none' stroke='#2E4466' stroke-width='1.5' stroke-dasharray='5 5'/>
+<text x='90' y='184' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#7F93B0'>RUNTIME PIPELINE (OFFLINE GPU SERVER)</text>
+<rect x='70' y='530' width='1460' height='320' rx='16' fill='none' stroke='#2E4466' stroke-width='1.5' stroke-dasharray='5 5'/>
+<text x='90' y='554' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#7F93B0'>AROUND IT: AGENTS, EVALUATION AND DEPLOYMENT</text>
+<rect x='100' y='215' width='250' height='240' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='120' y='246' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#8EA6F5'>01 INPUT</text>
+<text x='120' y='277' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Drawing sheet</text>
+<text x='120' y='308' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Plan or section sheet</text>
+<text x='120' y='330' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>rendered to image; title</text>
+<text x='120' y='352' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>block and tags kept.</text>
+<rect x='400' y='215' width='250' height='240' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='420' y='246' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#8EA6F5'>02 FIND</text>
+<text x='420' y='277' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>CV detector</text>
+<text x='420' y='308' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Trained YOLO segmentation</text>
+<text x='420' y='330' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>finds columns, beams,</text>
+<text x='420' y='352' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>walls, openings and tags.</text>
+<rect x='700' y='215' width='250' height='240' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='720' y='246' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#8EA6F5'>03 MEASURE</text>
+<text x='720' y='277' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Deterministic code</text>
+<text x='720' y='308' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Counting, sums and</text>
+<text x='720' y='330' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>geometry done in code,</text>
+<text x='720' y='352' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>never by the language</text>
+<text x='720' y='374' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>model.</text>
+<rect x='1000' y='215' width='250' height='240' rx='14' fill='#1B1D24' stroke='#F2B65E' stroke-width='1.5'/>
+<text x='1020' y='246' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#F2B65E'>04 READ &amp; JUDGE</text>
+<text x='1020' y='277' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Fine-tuned Qwen 9B</text>
+<text x='1020' y='302' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>VLM</text>
+<text x='1020' y='333' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Reads grid labels, levels</text>
+<text x='1020' y='355' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>and drawing data from</text>
+<text x='1020' y='377' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>tiles; trained to answer</text>
+<text x='1020' y='399' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>"cannot read".</text>
+<rect x='1300' y='215' width='200' height='240' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='1320' y='246' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#5FD3CD'>05 OUTPUT</text>
+<text x='1320' y='277' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Checked data</text>
+<text x='1320' y='308' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Second-evidence</text>
+<text x='1320' y='330' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>check, then engineer</text>
+<text x='1320' y='352' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>review and BIM.</text>
+<rect x='100' y='585' width='330' height='230' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='120' y='616' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#B9A6F6'>AGENT WORKFLOWS</text>
+<text x='120' y='647' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>AI agents with guardrails</text>
+<text x='120' y='678' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Orchestrator with read-only</text>
+<text x='120' y='700' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>subagents (auditor, trainer,</text>
+<text x='120' y='722' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>server ops, scout), slash</text>
+<text x='120' y='744' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>commands, audit log, token-</text>
+<text x='120' y='766' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>saving skills, MCP for Revit.</text>
+<rect x='470' y='585' width='330' height='230' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='490' y='616' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#F2B65E'>FINE-TUNING</text>
+<text x='490' y='647' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Adapter training, one click</text>
+<text x='490' y='678' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Dataset from engineering</text>
+<text x='490' y='700' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>rules with evidence lineage;</text>
+<text x='490' y='722' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>checks, training and</text>
+<text x='490' y='744' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>evaluation in one run.</text>
+<rect x='840' y='585' width='330' height='230' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='860' y='616' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#5FD3CD'>EVALUATION</text>
+<text x='860' y='647' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Strict + fair scoring</text>
+<text x='860' y='678' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>Base vs every epoch, misses</text>
+<text x='860' y='700' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>traced to the drawing crop,</text>
+<text x='860' y='722' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>label errors fixed, sealed</text>
+<text x='860' y='744' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>test set required.</text>
+<rect x='1210' y='585' width='290' height='230' rx='14' fill='#111E33' stroke='#2B3F5C' stroke-width='1.5'/>
+<text x='1230' y='616' font-family='Liberation Mono,Menlo,Consolas,monospace' font-size='13' letter-spacing='1.5' fill='#8EA6F5'>FEASIBILITY</text>
+<text x='1230' y='647' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='21' font-weight='700' fill='#E8EEF7'>Self-host vs API</text>
+<text x='1230' y='678' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>GPU sizing, concurrency</text>
+<text x='1230' y='700' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>and cost of private hosting</text>
+<text x='1230' y='722' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>compared with a hosted</text>
+<text x='1230' y='744' font-family='Liberation Sans,Arial,Helvetica,sans-serif' font-size='16' fill='#A9B8CC'>LLM API.</text>
+<line x1='352' y1='335' x2='388' y2='335' stroke='#5C7395' stroke-width='2.2'/><path d='M386,328 L396,335 L386,342 z' fill='#5C7395'/>
+<line x1='652' y1='335' x2='688' y2='335' stroke='#5C7395' stroke-width='2.2'/><path d='M686,328 L696,335 L686,342 z' fill='#5C7395'/>
+<line x1='952' y1='335' x2='988' y2='335' stroke='#5C7395' stroke-width='2.2'/><path d='M986,328 L996,335 L986,342 z' fill='#5C7395'/>
+<line x1='1252' y1='335' x2='1288' y2='335' stroke='#5C7395' stroke-width='2.2'/><path d='M1286,328 L1296,335 L1286,342 z' fill='#5C7395'/>
+</svg>
