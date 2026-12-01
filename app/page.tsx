@@ -19,7 +19,8 @@ import Lifecycle from "@/components/Lifecycle";
 import { aiStats, level3, twinLoop } from "@/content/ai";
 
 export default function Home() {
-  const field = projects[0].charts[1];
+  const diss = projects.find((p) => p.slug === "concrete-defect-detection")!;
+  const field = diss.charts[1];
   return (
     <>
       {/* ---------- HERO ---------- */}
@@ -182,12 +183,12 @@ export default function Home() {
       <section id="work" className="signal-top ai-bg scroll-mt-16 py-20 sm:py-24" aria-labelledby="work-title">
         <div className="container-page">
           <Reveal>
-            <SectionHeading id="work-title" label="Selected work" title="Six case studies, each traced to its source files." intro="Research, a product, applied R&D and industry projects. Each one follows the same arc: the engineering challenge, the input data, the workflow, the result and why it matters." />
+            <SectionHeading id="work-title" label="Selected work" title="Seven case studies, each traced to its source files." intro="Research, a product, applied R&D and industry projects. Each one follows the same arc: the engineering challenge, the input data, the workflow, the result and why it matters." />
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 90} className={i === 0 || i === projects.length - 1 ? "md:col-span-2" : ""}>
-                <WorkCard p={p} index={i + 1} large={i === 0 || i === projects.length - 1} />
+              <Reveal key={p.slug} delay={(i % 2) * 90} className={i === 0 || (projects.length % 2 === 0 && i === projects.length - 1) ? "md:col-span-2" : ""}>
+                <WorkCard p={p} index={i + 1} large={i === 0 || (projects.length % 2 === 0 && i === projects.length - 1)} />
               </Reveal>
             ))}
           </div>
@@ -241,7 +242,7 @@ export default function Home() {
                 On 44 manually verified site photos, YOLO11x-seg correctly cleared 13 crack-free images. YOLOv8x-seg cleared only 1, even though its benchmark mAP50 was
                 slightly higher. That result decides which detector goes into a product.
               </p>
-              <Link href={`/projects/${projects[0].slug}/`} className="mt-5 inline-flex text-sm font-medium text-accent hover:underline">Read the full study →</Link>
+              <Link href={`/projects/${diss.slug}/`} className="mt-5 inline-flex text-sm font-medium text-accent hover:underline">Read the full study →</Link>
             </Reveal>
             <Reveal delay={120}><ChartBlock chart={field} /></Reveal>
           </div>
