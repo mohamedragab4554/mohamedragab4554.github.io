@@ -16,7 +16,6 @@ import InferenceViewer from "@/components/InferenceViewer";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import CadVisual from "@/components/cad/CadVisual";
 import ScanVisual from "@/components/scan/ScanVisual";
-import LlmReaderVisual from "@/components/LlmReaderVisual";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -195,11 +194,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className="relative bg-[#08101D] py-16 text-white sm:py-20" aria-labelledby="llm-h">
           <div className="container-page">
             <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: acc.onDark }}>How the reader works</p>
-              <h2 id="llm-h" className="mt-2 max-w-3xl text-[1.8rem] leading-tight sm:text-[2.2rem]">CV finds, code measures, the model reads.</h2>
-              <p className="mt-3 max-w-2xl text-[15px] text-white/70">Each job goes to the tool that does it reliably. The language model only reads labels, and says when it cannot, so no number is invented.</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: acc.onDark }}>Drawings in, building out</p>
+              <h2 id="llm-h" className="mt-2 max-w-3xl text-[1.8rem] leading-tight sm:text-[2.2rem]">The pipeline the language model works inside.</h2>
+              <p className="mt-3 max-w-2xl text-[15px] text-white/70">The trained vision model finds every pile, beam, column and wall on the plans and builds them level by level into 3D. The fine-tuned language model then reads what vision cannot measure: grid labels, levels, tags and title blocks.</p>
             </Reveal>
-            <div className="mt-8"><LlmReaderVisual accent={acc.onDark} /></div>
+            <div className="relative mt-8 h-[470px] sm:h-[540px] lg:h-[620px]"><CadVisual /></div>
           </div>
         </section>
       ) : null}
