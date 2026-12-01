@@ -32,7 +32,7 @@ export default function AboutPage() {
             </p>
             <p>
               I am CTO of AECAI, an AI-assisted structural inspection platform, and I carry out R&D at
-              {profile.showEmployerNames ? " AGECS" : " a construction-technology firm"} on CAD-to-BIM drawing AI and Scan-to-BIM. The common thread
+              {profile.showEmployerNames ? " AGECS" : " a construction-technology firm"} on CAD-to-BIM drawing AI, Scan-to-BIM and a private language model that reads structural drawings. The common thread
               is turning photos, drawings and scans into engineering data that people can trust and act on.
             </p>
           </div>
@@ -43,8 +43,6 @@ export default function AboutPage() {
         </div>
         <div className="lg:pt-24">
           <div className="card overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={profile.headshot.src} alt={`Portrait of ${profile.name}`} width={profile.headshot.width} height={profile.headshot.height} className="aspect-square w-full bg-[#e9ecef] object-cover object-top" />
             <div className="p-5 text-sm text-ink-soft">
               <p className="font-semibold text-ink">{profile.name}</p>
               <p>{profile.title}</p>
