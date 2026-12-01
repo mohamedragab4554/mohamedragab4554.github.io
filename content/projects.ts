@@ -22,11 +22,11 @@ export const projects: Project[] = [
     summary:
       "A private, offline language-model reader for structural drawings. A CV model finds the elements, code does the counting and measuring, and a fine-tuned 9B vision-language model reads the labels. Every answer is checked before an engineer sees it.",
     hero: {
-      src: "/images/llm/llm-reader.svg",
-      alt: "Diagram: drawing sheet, CV detector, deterministic code, fine-tuned Qwen 9B vision-language model and checked output, with agent workflows, fine-tuning, evaluation and feasibility work around it",
-      caption: "Solution architecture. Client drawings never leave the company's offline server.",
-      width: 1600,
-      height: 900,
+      src: "/images/cad/model-d.webp",
+      alt: "3D structural model built from the AI's detections on three stacked structural plans",
+      caption: "Structural plans turned into a 3D model by the trained vision model, the pipeline the language model works inside (public BLD-ST test building).",
+      width: 930,
+      height: 885,
     },
     heroFit: "contain",
     challenge: [
@@ -96,7 +96,9 @@ export const projects: Project[] = [
       "Shows practical LLM engineering: fine-tuning, evaluation design, agent workflows with guardrails, MCP integration, cost control and data governance for client material.",
       "Grounded in structural engineering: the rules, the element definitions and the review of every miss come from an engineer's judgement, not just a model score.",
     ],
-    gallery: [],
+    gallery: [
+      { src: "/images/llm/llm-reader.svg", alt: "Diagram: drawing sheet, CV detector, deterministic code, fine-tuned Qwen 9B vision-language model and checked output, with agent workflows, fine-tuning, evaluation and feasibility work around it", caption: "Solution architecture: CV finds, code measures, the fine-tuned model reads. Client drawings never leave the offline server.", width: 1600, height: 900, wide: true },
+    ],
     honestNotes: [
       "The 59/61 score is a pilot result on questions from the training projects. A sealed test set from an unseen project is the next requirement before any production claim.",
       "The model is an internal, supervised pilot. A 9B model using general tools (zoom, crop, measure) is planned as an experiment, not promised.",
