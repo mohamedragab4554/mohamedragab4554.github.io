@@ -263,7 +263,7 @@ export default function ChartBlock({ chart }: { chart: Chart }) {
         <h3 className="text-[15px] font-semibold text-ink">{chart.title}</h3>
         {chart.subtitle ? <p className="mt-1 text-[13px] text-ink-muted">{chart.subtitle}</p> : null}
       </figcaption>
-      <div className="-mx-1 mt-4 overflow-x-auto px-1 [&>div]:min-w-[540px]">
+      <div className="-mx-1 mt-4 overflow-x-auto px-1 [&>div]:min-w-[400px]">
         {chart.kind === "grouped-bar" ? <GroupedBar c={chart} /> : chart.kind === "hbar" ? <HBar c={chart} /> : <Line c={chart} />}
       </div>
       {chart.note ? <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{chart.note}</p> : null}
