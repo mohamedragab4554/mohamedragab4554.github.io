@@ -72,6 +72,8 @@ export type Project = {
   role: string;
   summary: string;
   hero: Figure;
+  /** Show the whole hero image on cards instead of cropping it (for diagrams). */
+  heroFit?: "contain";
   challenge: string[];
   whatIDid: string[];
   approach: PipelineStep[];
