@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   title: { default: `${profile.name}: ${profile.title}`, template: `%s · ${profile.name}` },
   description:
     "Mohamed Ragab, AI & Digital Construction Engineer: structural engineering, BIM and computer vision applied to inspection, structural drawings, Scan-to-BIM and digital twins. Every metric traced to its source.",
-  openGraph: { title: `${profile.name}: ${profile.title}`, description: profile.headline, type: "website", images: ["/images/profile/headshot.webp"] },
+  openGraph: { title: `${profile.name}: ${profile.title}`, description: profile.headline, type: "website", images: ["/images/aecai/photos-cv.webp"] },
   icons: { icon: "/favicon.svg" },
 };
 

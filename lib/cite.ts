@@ -24,6 +24,8 @@ const RULES: [RegExp, string][] = [
   [/(AGECS\\06-structural elements detection|…)\\[^;]*?results\.csv/gi, "AGECS 8-class training log"],
   [/…\\final_training_dataset\\README_DATASET\.md/gi, "AGECS dataset card"],
   [/(AECAI\\)?AGECS\\06-structural elements detection\\[^;]*/gi, "AGECS training outputs"],
+  [/(AECAI\\)?AGECS\\00_Daily tasks\\(09-sep|10-oct|11-Nov|12-Dec)\\[^;]*/gi, "AGECS daily R&D reports (Sep–Nov 2026)"],
+  [/(AECAI\\)?AGECS\\08_LLMS\\[^;]*/gi, "AGECS LLM limitations review"],
   [/(AECAI\\)?AGECS\\00_Daily tasks\\[^;]*/gi, "AGECS annotation QA report"],
   [/(AECAI\\AGECS\\|…\\|)?(02-Scan_to_BIM\\01-structural elements\\)?[^;]*?hospital-synthetic-bimstruct3d\\[^;]*/gi, "AGECS PointNet++ evaluation (synthetic data)"],
   [/CV\\Portfolio\\NC2x-\*\.pdf/gi, "NCE design packages (client material, not reproduced)"],

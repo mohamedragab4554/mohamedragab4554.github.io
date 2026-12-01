@@ -8,7 +8,7 @@ import ChartBlock from "@/components/charts/Charts";
 export const metadata: Metadata = { title: "Research, education & certifications" };
 
 export default function ResearchPage() {
-  const diss = projects[0];
+  const diss = projects.find((p) => p.slug === "concrete-defect-detection")!;
   const msc = education[0];
   return (
     <>

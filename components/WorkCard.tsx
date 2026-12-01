@@ -40,7 +40,7 @@ export default function WorkCard({ p, index, large = false }: { p: Project; inde
       <div className={`relative overflow-hidden ${large ? "md:w-[56%]" : ""}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.hero.src} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} loading="lazy"
-          className={`w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${large ? "h-64 md:h-full md:min-h-[380px]" : "h-56"}`} />
+          className={`w-full ${p.heroFit === "contain" ? "bg-[#0B1424] object-contain" : "object-cover"} transition-transform duration-700 group-hover:scale-[1.04] ${large ? "h-64 md:h-full md:min-h-[380px]" : "h-56"}`} />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0F1C2E] via-[#0F1C2E]/20 to-transparent" />
         <span className="absolute left-4 top-4 rounded bg-[#0A1220]/80 px-2 py-1 font-mono text-[11px] text-white backdrop-blur">{String(index).padStart(2, "0")}</span>
         {/* hover layer: methods */}

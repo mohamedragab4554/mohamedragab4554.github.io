@@ -8,7 +8,7 @@ export const profile = {
   discipline: "Structural engineering · BIM · Computer vision",
   headline: "Training AI to read the built environment.",
   intro:
-    "I am a structural engineer who builds AI. I train computer-vision and point-cloud models on site photos, structural drawings and laser scans, process the data behind them, and deploy them through cloud pipelines into BIM models and digital twins that engineers can check and sign off.",
+    "I am a structural engineer who builds AI. I train computer-vision and point-cloud models on site photos, structural drawings and laser scans, process the data behind them, and deploy them through cloud pipelines into BIM models and digital twins that engineers can check and sign off. I also fine-tune and evaluate language models and build AI-agent workflows that cut cost and time for engineering teams.",
   roles: [
     "AI / Computer Vision Engineer",
     "Digital Construction & BIM",
@@ -20,11 +20,11 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/mohamed-ragab-278208199",
   /** Phone numbers shown on the site and CV (confirmed by Mohamed, 28 Sep 2026). Empty the list to hide them. */
   phones: [
-    { label: "Egypt", display: "+20 10 9756 1115", tel: "+201097561115" },
+    { label: "UK · WhatsApp", display: "+44 7412 891254", tel: "+447412891254" },
+    { label: "Egypt · calls", display: "+20 10 9756 1115", tel: "+201097561115" },
   ] as { label: string; display: string; tel: string }[],
   /** Location confirmed by Mohamed, Oct 2026. */
   location: "El Shorouk City, Cairo, Egypt",
-  headshot: { src: "/images/profile/headshot.webp", width: 800, height: 839 },
   cvHref: "/Mohamed_Ragab_CV.pdf",
   membership: "Institution of Civil Engineers (ICE): Student Member",
   /** Set to false to replace "AGECS" with a generic employer description. */
@@ -91,10 +91,10 @@ export const pillars = [
   },
   {
     title: "Generative AI & agentic workflows",
-    body: "I evaluate multimodal LLMs on engineering drawings and document their failure modes, integrate them into products (an optional Claude or Gemini scan in AECAI), and build with AI coding agents under engineering review.",
-    tags: ["Multimodal LLMs", "VLM evaluation", "Claude Code", "Codex", "Kimi"],
-    href: "/projects/aecai-inspection-platform/",
-    hrefLabel: "Evidence: AECAI platform",
+    body: "I fine-tune and evaluate a private vision-language model that reads structural drawings, build AI-agent workflows with subagents, MCP and token-saving skills (about 90% lower API cost), and integrate LLMs into products such as the optional Claude or Gemini scan in AECAI.",
+    tags: ["LLM / VLM fine-tuning", "LLM evaluation", "AI agents", "MCP", "Claude Code", "Codex"],
+    href: "/projects/local-llm-drawing-reader/",
+    hrefLabel: "Evidence: local LLM case study",
   },
   {
     title: "Structural engineering judgement",

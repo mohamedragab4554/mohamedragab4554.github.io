@@ -7,6 +7,7 @@
 export type Accent = { onDark: string; onLight: string; tint: string; name: string };
 
 export const accents: Record<string, Accent> = {
+  "local-llm-drawing-reader": { name: "LLM", onDark: "#F2B65E", onLight: "#F2B65E", tint: "#241D12" },
   "concrete-defect-detection": { name: "Crack", onDark: "#F0A35E", onLight: "#F0A35E", tint: "#231A14" },
   "aecai-inspection-platform": { name: "Product", onDark: "#5FD3CD", onLight: "#5FD3CD", tint: "#0F2328" },
   "structural-drawing-understanding": { name: "Blueprint", onDark: "#8EA6F5", onLight: "#8EA6F5", tint: "#141C33" },
@@ -26,6 +27,12 @@ export type ComparePair = {
 };
 
 export const inputs: Record<string, InputItem[]> = {
+  "local-llm-drawing-reader": [
+    { label: "Structural drawing sheets", detail: "Plans, sections and schedules from in-house projects, kept on the offline server" },
+    { label: "Engineering rules", detail: "Company rules and element definitions, approved by the owner, with evidence lineage" },
+    { label: "CV detections", detail: "Columns, beams, walls, openings and tags from the trained segmentation model" },
+    { label: "Validation questions", detail: "61 questions on grid labels, levels, scales and drawing data, each traced to a crop" },
+  ],
   "concrete-defect-detection": [
     { label: "Crack-Seg benchmark", detail: "3,717 train · 112 val · 200 test images, 416 × 416" },
     { label: "DACL10k", detail: "9,920 bridge-inspection images, 18 defect classes, polygon masks" },
@@ -119,6 +126,7 @@ export const mapNodes: MapNode[] = [
 ];
 
 export const mapRoutes: { project: string; path: string[] }[] = [
+  { project: "local-llm-drawing-reader", path: ["drawings", "tiles", "elements"] },
   { project: "concrete-defect-detection", path: ["photos", "seg", "findings"] },
   { project: "aecai-inspection-platform", path: ["photos", "seg", "findings"] },
   { project: "water-tank-digital-twin", path: ["photos", "seg", "twin"] },
