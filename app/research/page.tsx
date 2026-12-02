@@ -23,7 +23,7 @@ export default function ResearchPage() {
                 ["Institution", dissertation.institution],
                 ["Supervisor", dissertation.supervisor],
                 ["Industry partner", dissertation.industryPartner],
-                ["Module result", dissertation.mark],
+                ["Degree result", "MSc awarded with Distinction"],
               ].map(([k, v]) => (
                 <div key={k}><dt className="font-mono text-[11px] uppercase tracking-wider text-ink-muted">{k}</dt><dd className="mt-1 text-ink-soft">{v}</dd></div>
               ))}
@@ -69,20 +69,10 @@ export default function ResearchPage() {
                 <p className="text-[15px] text-ink-soft">{e.institution}</p>
                 <p className="mt-3 inline-flex rounded-md bg-accent-tint px-2.5 py-1 text-sm font-medium text-accent">{e.award}</p>
                 {e.detail.length ? (
-                  <table className="mt-5 w-full text-left text-[14px]">
-                    <caption className="sr-only">Module marks</caption>
-                    <thead><tr className="border-b border-line text-ink-muted"><th className="py-1.5 font-normal">Module</th><th className="py-1.5 text-right font-normal">Mark</th></tr></thead>
-                    <tbody>
-                      {e.detail.map((d) => (
-                        <tr key={d.module} className="border-b border-line/70">
-                          <td className="py-1.5 pr-3 text-ink-soft">{d.module}</td>
-                          <td className="py-1.5 text-right font-mono tabular-nums">{d.mark}%</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Modules">
+                    {e.detail.map((d) => <li key={d.module} className="chip">{d.module}</li>)}
+                  </ul>
                 ) : null}
-                {e.detail.length ? <p className="mt-2 font-mono text-[10.5px] text-ink-muted">Source: Ulster University statement of academic record. Distinction threshold 70%.</p> : null}
               </div>
             ))}
           </div>
