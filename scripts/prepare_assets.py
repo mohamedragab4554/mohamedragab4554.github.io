@@ -47,15 +47,15 @@ A = [
  ("aecai/ai-scan.webp", f"{U}/AECAI/04-campaign/AECAI APP/6.png", None, [], 800, r"AECAI\04-campaign\AECAI APP\6.png"),
  ("aecai/form-builder.webp", f"{U}/AECAI/04-campaign/AECAI APP/3.png", None, [], 1600, r"AECAI\04-campaign\AECAI APP\3.png"),
  # --- Structural drawing understanding (public-dataset tiles only) ---
- ("drawings/pred-batch-0.webp", f"{U}/Mohamed_Ragab_Portfolio/_work/staging/sed_val_batch0_pred.jpg", None, [], 1200, r"AECAI\AGECS\06-structural elements detection\AGECS\AGECS\outputs\training_runs\beam_wall_seg_v1\val_batch0_pred.jpg"),
+ ("drawings/pred-batch-0.webp", f"{U}/Mohamed_Ragab_Portfolio/_work/staging/sed_val_batch0_pred.jpg", None, [], 1200, r"AECAI\RND_WORK\06-structural elements detection\RND_WORK\RND_WORK\outputs\training_runs\beam_wall_seg_v1\val_batch0_pred.jpg"),
  ("drawings/pred-batch-1.webp", f"{U}/Mohamed_Ragab_Portfolio/_work/staging/sed_val_batch1_pred.jpg", None, [], 1200, r"...\beam_wall_seg_v1\val_batch1_pred.jpg"),
  ("drawings/pred-batch-2.webp", f"{U}/Mohamed_Ragab_Portfolio/_work/staging/sed_val_batch2_pred.jpg", None, [], 1200, r"...\beam_wall_seg_v1\val_batch2_pred.jpg"),
  ("drawings/confusion.webp", f"{U}/Mohamed_Ragab_Portfolio/_work/staging/sed_confusion_matrix_normalized.png", None, [], 1300, r"...\beam_wall_seg_v1\confusion_matrix_normalized.png"),
  # --- Scan-to-BIM ---
- ("scan/pointnet-seg.webp", f"{U}/AECAI/AGECS/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/02_segmentation_3d.png", None, [], 1400, r"AECAI\AGECS\02-Scan_to_BIM\01-structural elements\2026-06-08_hospital-synthetic-bimstruct3d\results\figures\02_segmentation_3d.png"),
- ("scan/raw-vs-labeled.webp", f"{U}/AECAI/AGECS/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_raw_vs_labeled.png", None, [], 1800, r"...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png"),
- ("scan/per-class.webp", f"{U}/AECAI/AGECS/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_per_class_isolated.png", None, [], 1900, r"...\hospital-synthetic-bimstruct3d\results\figures\vis_per_class_isolated.png"),
- ("scan/kladno-slab-classification.webp", f"{U}/AECAI/AGECS/02-Scan_to_BIM/01-structural elements/2026-08-06_kladno-station/outputs/comparison_images/arch_level0_classification.png", None, [], 760, r"AECAI\AGECS\02-Scan_to_BIM\01-structural elements\2026-08-06_kladno-station\outputs\comparison_images\arch_level0_classification.png"),
+ ("scan/pointnet-seg.webp", f"{U}/AECAI/RND_WORK/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/02_segmentation_3d.png", None, [], 1400, r"AECAI\RND_WORK\02-Scan_to_BIM\01-structural elements\2026-06-08_hospital-synthetic-bimstruct3d\results\figures\02_segmentation_3d.png"),
+ ("scan/raw-vs-labeled.webp", f"{U}/AECAI/RND_WORK/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_raw_vs_labeled.png", None, [], 1800, r"...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png"),
+ ("scan/per-class.webp", f"{U}/AECAI/RND_WORK/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_per_class_isolated.png", None, [], 1900, r"...\hospital-synthetic-bimstruct3d\results\figures\vis_per_class_isolated.png"),
+ ("scan/kladno-slab-classification.webp", f"{U}/AECAI/RND_WORK/02-Scan_to_BIM/01-structural elements/2026-08-06_kladno-station/outputs/comparison_images/arch_level0_classification.png", None, [], 760, r"AECAI\RND_WORK\02-Scan_to_BIM\01-structural elements\2026-08-06_kladno-station\outputs\comparison_images\arch_level0_classification.png"),
  ("scan/site-structural-plan.webp", f"{X}/pa/p05.png", (170,95,2580,2610), [], 1300, r"...\2026-09-01_<client>\PIPELINE_ARCHITECTURE.html (embedded figure; title and coordinates cropped)"),
  ("scan/shoring-rejection.webp", f"{X}/pa/p08.png", (1500,1333,3000,2400), [], 1200, r"...\2026-09-01_<client>\PIPELINE_ARCHITECTURE.html (embedded figure; coordinates cropped)"),
  # --- Profile ---

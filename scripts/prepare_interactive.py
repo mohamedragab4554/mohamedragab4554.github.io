@@ -1,6 +1,6 @@
 """Images for the interactive viewers (inference viewer + before/after sliders).
 Run: python scripts/prepare_interactive.py <uploads_root>
-Sources are real model outputs from the MSc external-validation set and AGECS/AECOM work."""
+Sources are real model outputs from the MSc external-validation set and RND_WORK/AECOM work."""
 import json, os, sys
 from PIL import Image
 U = sys.argv[1]
@@ -24,10 +24,10 @@ for n in ["20250220_092206", "20250220_083026", "IMG_3442", "20250220_100459"]:
 # Drawing understanding: ground truth vs prediction (public floor-plan datasets)
 for k in ["labels", "pred"]:
     save(Image.open(f"{BA}/sed_val_batch1_{k}.jpg"), f"compare/drawings-{k}.webp",
-         r"AECAI\AGECS\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_" + k + ".jpg", 1100)
+         r"AECAI\RND_WORK\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_" + k + ".jpg", 1100)
 
 # Scan-to-BIM: raw synthetic scan vs class-labelled ground truth (split the side-by-side figure)
-fig = Image.open(f"{U}/AECAI/AGECS/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_raw_vs_labeled.png")
+fig = Image.open(f"{U}/AECAI/RND_WORK/02-Scan_to_BIM/01-structural elements/2026-06-08_hospital-synthetic-bimstruct3d/results/figures/vis_raw_vs_labeled.png")
 w, h = fig.size
 save(fig.crop((0, 60, w // 2, h)), "compare/scan-raw.webp", r"...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png (left half)", 1300)
 save(fig.crop((w // 2, 60, w, h)), "compare/scan-labelled.webp", r"...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png (right half)", 1300)
