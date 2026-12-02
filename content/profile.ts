@@ -4,31 +4,34 @@
  */
 export const profile = {
   name: "Mohamed Ragab",
-  title: "AI & Digital Construction Engineer",
+  title: "AI Engineer for Construction",
   discipline: "Structural engineering · BIM · Computer vision",
-  headline: "Training AI to read the built environment.",
+  headline: "I build AI that inspects concrete and reads structural drawings.",
   intro:
-    "I am a structural engineer who builds AI. I train computer-vision and point-cloud models on site photos, structural drawings and laser scans, process the data behind them, and deploy them through cloud pipelines into BIM models and digital twins that engineers can check and sign off. I also fine-tune and evaluate language models and build AI-agent workflows that cut cost and time for engineering teams.",
+    "Civil and structural engineer with an MSc (Distinction) in Digital Construction and BIM. I train computer-vision and language models on real site photos, drawings and laser scans, and connect the results to the BIM models engineers already use.",
   roles: [
-    "AI / Computer Vision Engineer",
-    "Digital Construction & BIM",
-    "AI & Technology Consulting",
-    "Structural-Digital Innovation",
+    "AI Engineer",
+    "AI Solution Engineer",
+    "Computer Vision Engineer",
+    "Digital Construction / BIM Engineer",
   ],
   email: "mohamedragab6770@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohamed-ragab-278208199",
   linkedinLabel: "linkedin.com/in/mohamed-ragab-278208199",
+  github: "https://github.com/mohamedragab4554",
+  githubLabel: "github.com/mohamedragab4554",
+  siteUrl: "https://mohamedragab4554.github.io",
   /** Phone numbers shown on the site and CV (confirmed by Mohamed, 28 Sep 2026). Empty the list to hide them. */
   phones: [
     { label: "UK · WhatsApp", display: "+44 7412 891254", tel: "+447412891254" },
     { label: "Egypt · calls", display: "+20 10 9756 1115", tel: "+201097561115" },
   ] as { label: string; display: string; tel: string }[],
-  /** Location confirmed by Mohamed, Oct 2026. */
-  location: "El Shorouk City, Cairo, Egypt",
+  /** Locations confirmed by Mohamed (Dec 2026: add Belfast, city only). */
+  location: "Belfast, UK · El Shorouk City, Cairo, Egypt",
   cvHref: "/Mohamed_Ragab_CV.pdf",
   membership: "Institution of Civil Engineers (ICE): Student Member",
-  /** Set to false to replace "AGECS" with a generic employer description. */
-  showEmployerNames: true,
+  /** Mohamed's decision (Dec 2026): keep the R&D employer generic in public. */
+  showEmployerNames: false,
   /** Set to false to hide industry-partner site photos from the dissertation. */
   useIndustryPhotos: true,
 };
@@ -50,7 +53,7 @@ export const proofStrip = [
     value: "0.941",
     label: "mAP50: column detection on plans",
     context: "YOLOv8m-seg · P 0.944 · R 0.935",
-    source: "AGECS\\04_column_detection\\MD\\PROGRESS.MD",
+    source: "R&D column-detection training log",
   },
   {
     value: "115+",

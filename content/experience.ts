@@ -15,8 +15,8 @@ export type Role = {
 export const experience: Role[] = [
   {
     role: "R&D AI-Construction Specialist",
-    org: "AGECS",
-    orgGeneric: "Construction-technology R&D firm",
+    org: "Construction-technology R&D company",
+    orgGeneric: "Construction-technology R&D company",
     place: "Remote",
     period: "Apr 2026 – Present",
     kind: "AI & digital",
@@ -26,13 +26,13 @@ export const experience: Role[] = [
       "8-class structural-element segmentation on ~21k tiles: validation mAP50 0.902 (box) / 0.893 (mask).",
       "Human-in-the-loop Scan-to-BIM: a ~264 M-point scan to a verified IFC of 2 slabs, 9 walls and 21 columns.",
       "Dataset engineering across six public sources and QA'd annotation of project sheets in CVAT.",
-      "Lead the AI R&D track: fine-tuned a private Qwen 9B vision-language model to read drawings (59/61 validation answers vs 34 for the base model) and built its evaluation tool.",
-      "Built AI-agent workflows in Claude Code (orchestrator, read-only subagents, MCP, token-saving skills): about 90% lower token/API cost and 50% faster tasks.",
+      "Lead the AI R&D track: fine-tuned a private 9B vision-language model to read structural drawings (59 of 61 pilot questions answered correctly, against 34 before fine-tuning) and built its evaluation tool.",
+      "Built AI-agent workflows in Claude Code (orchestrator, read-only subagents, MCP, token-saving skills); by my own measurement they cut token/API cost by about 90% and task time by about 50%.",
       "Ran a self-hosting vs hosted-API feasibility and cost study for a frontier open-weight LLM, and handed packages over to the offline server team.",
     ],
     tools: ["PyTorch", "YOLOv8-seg", "Qwen VLM", "Claude Code", "MCP", "OpenCV", "Open3D", "IfcOpenShell", "CVAT"],
     projectSlugs: ["local-llm-drawing-reader", "structural-drawing-understanding", "scan-to-bim"],
-    source: "AECAI\\AGECS\\*\\MD\\PROGRESS.MD; CV (Fogsphere, Aug 2026)",
+    source: "R&D progress logs",
   },
   {
     role: "Chief Technology Officer (CTO)",
@@ -52,17 +52,17 @@ export const experience: Role[] = [
     source: "AECAI\\PROJECT_KNOWLEDGE.md; AECAI\\Spalling\\01_last_version\\MD\\PROGRESS.MD",
   },
   {
-    role: "Digital Design Engineer: Industry Collaboration",
-    org: "AECOM × Ulster University",
-    orgGeneric: "AECOM × Ulster University",
+    role: "MSc Industry Project with AECOM (Digital Design)",
+    org: "Ulster University, with AECOM as industry partner",
+    orgGeneric: "Ulster University, with AECOM as industry partner",
     place: "Belfast, UK",
     period: "Feb 2025 – May 2025",
     kind: "Industry project",
-    summary: "Industry project scoped with AECOM: crack detection linked to a Revit asset model and Power BI.",
+    summary: "MSc industry project set by AECOM: crack detection linked to a Revit asset model and a Power BI dashboard.",
     bullets: [
       "Converted AECOM's 2D drawings into a Revit model and linked crack data via Dynamo and IFC.",
       "VGG16 transfer learning roughly doubled crack-classifier accuracy over a custom CNN (36.67% → 70.0% on 30 test images), with width classes against EN 1992-1-1.",
-      "Power BI dashboard with an embedded 3D model, crack register, maintenance actions and a mobile view. Module mark 80%.",
+      "Power BI dashboard with an embedded 3D model, crack register, maintenance actions and a mobile view.",
     ],
     tools: ["Revit", "Dynamo", "Python", "Keras", "Power BI"],
     projectSlugs: ["water-tank-digital-twin"],
@@ -113,12 +113,12 @@ export const skillGroups: { title: string; items: string[]; evidence: string }[]
   {
     title: "AI & Computer Vision",
     items: ["Instance & semantic segmentation", "Object detection (YOLOv8 / YOLO11)", "U-Net · FPN · DeepLabV3+", "Point-cloud segmentation (PointNet++)", "Tiled inference & TTA", "Error analysis & field validation"],
-    evidence: "Dissertation · AGECS · AECAI",
+    evidence: "MSc dissertation · R&D work · AECAI",
   },
   {
     title: "Machine Learning & Data Processing",
     items: ["PyTorch · segmentation-models-pytorch", "TensorFlow / Keras", "Dataset engineering (COCO / YOLO / SVG, hash-verified)", "Point-cloud processing (Open3D, ~264 M points)", "Annotation QA (CVAT)", "pandas · NumPy · scikit-learn · R", "Metric design (IoU, mAP, F1, specificity)"],
-    evidence: "MSc COM779 (81%), COM736 (75%) · AGECS",
+    evidence: "MSc data-science modules · R&D work",
   },
   {
     title: "Cloud & MLOps",
@@ -128,12 +128,12 @@ export const skillGroups: { title: string; items: string[]; evidence: string }[]
   {
     title: "BIM, Digital Twins & BIM Level 3",
     items: ["Revit · Navisworks · AutoCAD", "Federated models & clash detection", "ISO 19650 · BEP / EIR · CDE", "BIM Level 2 delivery; Level 3 principles (open IFC, cloud-connected data)", "IFC · IfcOpenShell · Scan-to-BIM", "Power BI digital-twin dashboards"],
-    evidence: "MSc BEN714 (73%), BEN715 (80%) · AGECS",
+    evidence: "MSc BIM project and AECOM industry project · R&D work",
   },
   {
     title: "Generative AI & Agents",
     items: ["Multimodal LLM / VLM evaluation on drawings", "LLM features in products (Claude, Gemini)", "AI coding agents: Claude Code, Codex, Kimi", "Evaluation design & failure-mode reports", "AI Fluency (Anthropic)"],
-    evidence: "AGECS LLM tests · AECAI console · certificate",
+    evidence: "R&D LLM work · AECAI console · certificate",
   },
   {
     title: "Structural Engineering",

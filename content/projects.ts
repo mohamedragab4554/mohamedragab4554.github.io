@@ -13,20 +13,20 @@ export const projects: Project[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "local-llm-drawing-reader",
-    title: "Local LLM for engineering drawings: fine-tuned VLM, AI agents and evaluation",
-    shortTitle: "Local LLM & AI agents",
-    category: "LLM / VLM · AI agents · Evaluation · Deployment",
-    context: "AGECS (construction-technology R&D)",
+    title: "A private AI that reads structural drawings",
+    shortTitle: "Drawing-reading LLM",
+    category: "LLM fine-tuning · AI agents · Evaluation",
+    context: "Construction-technology R&D company (remote)",
     period: "Sep 2026 – present",
-    role: "Lead the AI R&D track: solution design, fine-tuning, evaluation, agent workflows and handover to the server team",
+    role: "Led the AI work: solution design, fine-tuning, evaluation, agent workflows and handover to the server team",
     summary:
-      "A private, offline language-model reader for structural drawings. A CV model finds the elements, code does the counting and measuring, and a fine-tuned 9B vision-language model reads the labels. Every answer is checked before an engineer sees it.",
+      "A language model that answers questions about structural drawings (grid lines, levels, tags, scale) and runs fully offline, so client drawings never leave the company. A vision model finds the elements, ordinary code does the counting and measuring, and the fine-tuned model reads the labels. When it cannot read something, it says so and an engineer checks.",
     hero: {
-      src: "/images/cad/model-d.webp",
-      alt: "3D structural model built from the AI's detections on three stacked structural plans",
-      caption: "Structural plans turned into a 3D model by the trained vision model, the pipeline the language model works inside (public BLD-ST test building).",
-      width: 930,
-      height: 885,
+      src: "/images/llm/llm-reader.svg",
+      alt: "Diagram: drawing sheet, vision model, ordinary code, fine-tuned vision-language model and checked output, with agent workflows, fine-tuning, evaluation and feasibility work around it",
+      caption: "How it works: the vision model finds, code measures, the fine-tuned language model reads, and checks catch mistakes before an engineer sees the answer.",
+      width: 1600,
+      height: 900,
     },
     heroFit: "contain",
     challenge: [
@@ -35,11 +35,11 @@ export const projects: Project[] = [
     ],
     whatIDid: [
       "Designed the hybrid solution: a trained CV detector finds elements, deterministic code measures and counts, and the language model only reads and judges, with a second-evidence check and an \"I cannot read this\" answer instead of invented numbers.",
-      "Built the fine-tuning dataset from the company's engineering rules with evidence lineage and owner approval, excluding all client project material that had no training grant. Checked tokenisation against the model's chat template.",
-      "Fine-tuned a Qwen 9B vision-language model (adapter training) on the offline GPU server, and made it one click: checks, training and evaluation in a single notebook run that stops if training fails.",
+      "Built the fine-tuning dataset from approved engineering rules with evidence lineage, excluding all client project material that had no training permission. Checked tokenisation against the model's chat template.",
+      "Fine-tuned an open-weight 9B vision-language model (adapter training) on the offline GPU server, and made it one click: checks, training and evaluation in a single notebook run that stops if training fails.",
       "Wrote a permanent evaluation tool: base model against every epoch, strict and fair scores by question type, every miss traced back to its drawing crop. This exposed inconsistent labels in the dataset, which I corrected in a new hashed version.",
-      "Ran a feasibility and cost study for self-hosting a frontier open-weight model (GPU architecture, memory, concurrency, cost) against using a hosted LLM API, and presented the options to management.",
-      "Built AI-agent workflows for the R&D team in Claude Code: an orchestrator with four read-only subagents (pipeline auditor, model trainer, server operations, project scout), slash commands, an audit log of every report, and token-saving skills. Installed the company's MCP server for Revit integration.",
+      "Ran a feasibility and cost study for self-hosting a frontier open-weight model (GPU architecture, memory, concurrency, cost) against using a hosted LLM API, and presented the options to the decision makers.",
+      "Built AI-agent workflows for the R&D team in Claude Code: an orchestrator with four read-only subagents (pipeline auditor, model trainer, server operations, project scout), slash commands, an audit log of every report, and token-saving skills. Set up an MCP server for Revit integration.",
       "Compared the local model with a frontier model on the same sheets. The frontier model only scored 9 of 9 because it wrote and ran its own tools, which shaped the next step: give the local model tools and keep arithmetic in code.",
       "Packaged everything for the offline server (sealed, hash-checked files) and wrote the handover for the LLM team engineer: instructions, agent prompt, question wording and a checker that runs without a GPU.",
     ],
@@ -47,16 +47,16 @@ export const projects: Project[] = [
       { title: "Discover", detail: "Agree the job with the domain experts: which drawing data, what accuracy, where it may run" },
       { title: "Design", detail: "Split the work: CV finds, code measures, the VLM reads and judges, checks gate the output" },
       { title: "Data", detail: "Training set from approved engineering rules, with evidence lineage and no client material" },
-      { title: "Fine-tune", detail: "Qwen 9B VLM adapter training on the offline GPU server, one-click notebook" },
+      { title: "Fine-tune", detail: "9B VLM adapter training on the offline GPU server, one-click notebook" },
       { title: "Evaluate", detail: "Base vs each epoch, strict and fair scores, misses traced to crops, sealed test set required" },
       { title: "Hand over", detail: "Sealed package, server tests, handover pack and agent prompt for the LLM team" },
     ],
-    tools: ["Qwen 9B VLM", "Adapter fine-tuning (PyTorch)", "Claude Code", "Codex", "AI agents & subagents", "MCP", "Prompt engineering", "LLM evaluation", "YOLO-seg", "OCR on GPU", "Python", "Jupyter", "Offline GPU server"],
+    tools: ["Open-weight 9B VLM (Qwen family)", "Adapter fine-tuning (PyTorch)", "Claude Code", "Codex", "AI agents & subagents", "MCP", "Prompt engineering", "LLM evaluation", "YOLO-seg", "OCR on GPU", "Python", "Jupyter", "Offline GPU server"],
     metrics: [
-      { value: "34 → 59", label: "Fine-tuned VLM vs base model", context: "61 validation questions · fair score · not yet a sealed test", source: "AGECS\\00_Daily tasks\\11-Nov\\work_progress_08112026" },
-      { value: "-93%", label: "Extra tags on unseen sheets", context: "reader v0.6 gate · no real tag lost", source: "AGECS\\00_Daily tasks\\11-Nov\\work_progress_29112026" },
-      { value: "-41%", label: "False masks after automated review loop", context: "614 → 364 over 15 rounds · 9 rules kept", source: "AGECS\\00_Daily tasks\\11-Nov\\work_progress_26112026" },
-      { value: "~90%", label: "Lower token / API cost per task", context: "token-saving prompts and skills · tasks ~50% faster", source: "Own measurement on daily R&D tasks, reviewed with PhD-level experts" },
+      { value: "59 of 61", label: "Drawing questions answered correctly", context: "34 of 61 before fine-tuning · pilot questions, not yet a sealed test", source: "Private R&D reports (2026)" },
+      { value: "93% fewer", label: "Wrong extra tags on new drawings", context: "no real tag lost", source: "Private R&D reports (2026)" },
+      { value: "41% fewer", label: "False detections after an automated review loop", context: "614 → 364 over 15 rounds", source: "Private R&D reports (2026)" },
+      { value: "~90%", label: "Lower AI token cost per task (my own measurement)", context: "agent skills and token-saving prompts · tasks ~50% faster · not an audited figure", source: "My own measurement on daily R&D tasks" },
     ],
     charts: [
       {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
         series: [{ name: "Correct answers (fair score)", values: [34, 58, 59] }],
         max: 61,
         format: "int",
-        source: "AGECS\\00_Daily tasks\\11-Nov\\work_progress_08112026",
+        source: "Private R&D reports (2026)",
         note: "Questions come from the training projects, so this is a pilot result. An honest final score needs a sealed test set from an unseen project.",
       },
       {
@@ -81,14 +81,14 @@ export const projects: Project[] = [
         ],
         max: 0.3,
         format: "percent",
-        source: "AGECS\\00_Daily tasks\\11-Nov\\work_progress_26112026",
+        source: "Private R&D reports (2026)",
       },
     ],
     results: [
       "A working, private drawing reader: the fine-tuned model answered 59 of 61 validation questions against 34 for the untrained model, with grid labels 27/27 and level labels 7/7.",
       "On unseen historical sheets, the new reader stage cut extra tags by 93% with no real tag lost, and the server reproduces the development PC's detections exactly.",
       "An automated review loop cut false masks from 614 to 364 and false walls from 26% to 12%, applied automatically to any folder of drawings.",
-      "Token-saving prompts and agent skills cut token and API cost by about 90% and task time by about 50% on daily R&D work.",
+      "By my own measurement on daily R&D work, token-saving prompts and agent skills cut token and API cost by about 90% and task time by about 50%. This is not an audited figure.",
       "Moved the OCR stage to the GPU: 2.4 times faster with identical text, and three sheets processed in parallel on the server card.",
     ],
     relevance: [
@@ -96,23 +96,21 @@ export const projects: Project[] = [
       "Shows practical LLM engineering: fine-tuning, evaluation design, agent workflows with guardrails, MCP integration, cost control and data governance for client material.",
       "Grounded in structural engineering: the rules, the element definitions and the review of every miss come from an engineer's judgement, not just a model score.",
     ],
-    gallery: [
-      { src: "/images/llm/llm-reader.svg", alt: "Diagram: drawing sheet, CV detector, deterministic code, fine-tuned Qwen 9B vision-language model and checked output, with agent workflows, fine-tuning, evaluation and feasibility work around it", caption: "Solution architecture: CV finds, code measures, the fine-tuned model reads. Client drawings never leave the offline server.", width: 1600, height: 900, wide: true },
-    ],
+    gallery: [],
     honestNotes: [
       "The 59/61 score is a pilot result on questions from the training projects. A sealed test set from an unseen project is the next requirement before any production claim.",
       "The model is an internal, supervised pilot. A 9B model using general tools (zoom, crop, measure) is planned as an experiment, not promised.",
       "The MCP server is installed; its Revit add-in is still being tested.",
     ],
     sources: [
-      "AGECS\\00_Daily tasks\\11-Nov\\work_progress_05112026",
-      "AGECS\\00_Daily tasks\\11-Nov\\work_progress_08112026",
-      "AGECS\\00_Daily tasks\\11-Nov\\work_progress_26112026",
-      "AGECS\\00_Daily tasks\\11-Nov\\work_progress_29112026",
-      "AGECS\\00_Daily tasks\\09-sep\\work_progress_08092026",
-      "AGECS\\08_LLMS\\limitations",
+      "Private R&D reports (2026)",
+      "Private R&D reports (2026)",
+      "Private R&D reports (2026)",
+      "Private R&D reports (2026)",
+      "Private R&D reports (2026)",
+      "Private R&D reports (2026)",
     ],
-    disclosure: "No client drawings, project names, code or model weights are shown. The diagram was drawn for this page; figures come from my daily R&D reports.",
+    disclosure: "The company, its clients, drawings, code and model weights are not shown. The diagram and the example drawing were made for this page; figures come from my private R&D reports, except the cost saving, which is my own measurement."
   },
 
   /* ------------------------------------------------------------------ */
@@ -320,7 +318,7 @@ export const projects: Project[] = [
     title: "CAD-to-BIM AI: structural drawing understanding",
     shortTitle: "CAD-to-BIM AI",
     category: "Document AI · CAD-to-BIM · Instance segmentation",
-    context: "AGECS (R&D, remote)",
+    context: "Construction-technology R&D company (remote)",
     period: "Apr 2026 – present",
     role: "R&D engineer: dataset engineering, training, error analysis, post-processing",
     summary:
@@ -353,10 +351,10 @@ export const projects: Project[] = [
     ],
     tools: ["Ultralytics YOLOv8-seg", "PyTorch", "OpenCV", "CVAT", "COCO / YOLO formats", "Python"],
     metrics: [
-      { value: "0.941", label: "Column mAP50 (box & mask)", context: "YOLOv8m-seg · P 0.944 · R 0.935", source: "AGECS\\04_column_detection\\MD\\PROGRESS.MD v0.7" },
+      { value: "0.941", label: "Column mAP50 (box & mask)", context: "YOLOv8m-seg · P 0.944 · R 0.935", source: "R&D column-detection training log" },
       { value: "0.902", label: "8-class val box mAP50", context: "mask mAP50 0.893 · best epoch 13", source: "…\\beam_wall_seg_v1\\results.csv" },
       { value: "21,009", label: "Training tiles", context: "2,516 val · 2,569 test", source: "…\\final_training_dataset\\README_DATASET.md" },
-      { value: "209,504", label: "Wall instances unified", context: "plus 1,734 beams, 6 sources", source: "AGECS\\05_beam_walls_detection\\MD\\PROGRESS.MD v0.3" },
+      { value: "209,504", label: "Wall instances unified", context: "plus 1,734 beams, 6 sources", source: "R&D dataset-engineering log" },
     ],
     charts: [
       {
@@ -372,7 +370,7 @@ export const projects: Project[] = [
         min: 0.4,
         max: 1,
         format: "fixed3",
-        source: "AGECS\\06-structural elements detection\\…\\beam_wall_seg_v1\\results.csv",
+        source: "R&D 8-class training log",
         highlight: { x: 13, label: "best" },
       },
       {
@@ -386,7 +384,7 @@ export const projects: Project[] = [
         ],
         max: 1,
         format: "fixed3",
-        source: "AGECS\\06-structural elements detection\\…\\outputs\\metrics\\beam_wall_seg_v1_test_metrics.csv",
+        source: "R&D 8-class test metrics",
         note: "Column recall on the test split (0.51) is the weak point. Steel members and walls had no scorable test instances in this run.",
       },
     ],
@@ -408,11 +406,11 @@ export const projects: Project[] = [
       "Client project sheets were used for training and annotation. They are not shown here. All tiles shown come from public floor-plan datasets.",
     ],
     sources: [
-      "AECAI\\AGECS\\04_column_detection\\MD\\PROGRESS.MD",
-      "AECAI\\AGECS\\04_column_detection\\01-important notes\\01-Final\\PIPELINE_THAT_PRODUCED_BEST_RESULTS.md",
-      "AECAI\\AGECS\\05_beam_walls_detection\\MD\\PROGRESS.MD",
-      "AECAI\\AGECS\\06-structural elements detection\\AGECS\\AGECS\\outputs\\*",
-      "AECAI\\AGECS\\00_Daily tasks\\07-Jul\\work_progress_23072026\\daily-report-2026-07-23.md",
+      "R&D column-detection training log",
+      "R&D column-detection training log",
+      "R&D dataset-engineering log",
+      "R&D 8-class training outputs",
+      "Private R&D reports (2026)",
     ],
     disclosure: "Shown at the level of aggregate metrics and public-dataset imagery. No client drawings are reproduced.",
   },
@@ -423,7 +421,7 @@ export const projects: Project[] = [
     title: "Scan-to-BIM: point cloud to verified IFC",
     shortTitle: "Scan-to-BIM",
     category: "3D vision · BIM automation",
-    context: "AGECS (R&D) · contractor site scan and public benchmarks",
+    context: "Construction-technology R&D (remote) · site scan and public benchmarks",
     period: "Jun 2026 – present",
     role: "R&D engineer: pipeline design, geometry classification, IFC generation, verification",
     summary:
@@ -455,10 +453,10 @@ export const projects: Project[] = [
     ],
     tools: ["Python", "Open3D", "NumPy / SciPy", "OpenCV", "IfcOpenShell", "PointNet++", "Autodesk ReCap", "Revit / Dynamo"],
     metrics: [
-      { value: "~264 M", label: "Points in the site scan", context: "7.7 GB PLY · single storey", source: "…\\2026-09-01_<site>\\PROJECT_CONTEXT.md §2" },
-      { value: "2 · 9 · 21", label: "Slabs · walls · columns in IFC", context: "re-verified with IfcOpenShell", source: "02-Scan_to_BIM\\01-structural elements\\MD\\PROGRESS.MD (2026-09-06)" },
+      { value: "~264 M", label: "Points in the site scan", context: "7.7 GB PLY · single storey", source: "R&D Scan-to-BIM project record" },
+      { value: "2 · 9 · 21", label: "Slabs · walls · columns in IFC", context: "re-verified with IfcOpenShell", source: "R&D Scan-to-BIM progress log (Sep 2026)" },
       { value: "18.5 min", label: "End-to-end regeneration", context: "phased notebook, 0 blocking errors", source: "same" },
-      { value: "0.92", label: "Column IoU (synthetic)", context: "PointNet++ · walls 0.89, floor 0.87", source: "…\\hospital-synthetic-bimstruct3d\\results\\figures\\evaluation.png" },
+      { value: "0.92", label: "Column IoU (synthetic)", context: "PointNet++ · walls 0.89, floor 0.87", source: "R&D PointNet++ evaluation (synthetic data)" },
     ],
     charts: [
       {
@@ -469,7 +467,7 @@ export const projects: Project[] = [
         series: [{ name: "IoU", values: [0.922, 0.888, 0.874, 0.873, 0.56] }],
         max: 1,
         format: "fixed3",
-        source: "AGECS\\02-Scan_to_BIM\\01-structural elements\\2026-06-08_hospital-synthetic-bimstruct3d\\results\\figures\\evaluation.png",
+        source: "R&D PointNet++ evaluation (synthetic data)",
         note: "The notebook's reported mIoU of 0.686 includes an empty background class scored as 0. Doors are most often confused with walls (16%).",
         reference: { value: 0.823, label: "mean 0.823" },
       },
@@ -493,10 +491,10 @@ export const projects: Project[] = [
       "The site IFC is labelled interim. Openings (doors and windows) and one disputed element remain under review.",
     ],
     sources: [
-      "AECAI\\AGECS\\02-Scan_to_BIM\\01-structural elements\\MD\\PROGRESS.MD, PLAN.MD",
-      "AECAI\\AGECS\\02-Scan_to_BIM\\01-structural elements\\2026-09-01_<site>\\PROJECT_CONTEXT.md, PIPELINE_ARCHITECTURE.html",
-      "AECAI\\AGECS\\02-Scan_to_BIM\\01-structural elements\\2026-06-08_hospital-synthetic-bimstruct3d\\results\\figures\\*",
-      "AECAI\\AGECS\\02-Scan_to_BIM\\01-structural elements\\2026-08-06_kladno-station\\*",
+      "R&D Scan-to-BIM project records",
+      "R&D Scan-to-BIM project records",
+      "R&D PointNet++ evaluation (synthetic data)",
+      "R&D Scan-to-BIM benchmark runs (public Kladno scan)",
     ],
     disclosure: "The contractor and site are anonymised. Survey coordinates are cropped from all figures.",
   },
@@ -507,7 +505,7 @@ export const projects: Project[] = [
     title: "Crack detection to digital twin: concrete water tank",
     shortTitle: "Water tank digital twin",
     category: "Digital twin · BIM + ML · Industry project",
-    context: "AECOM × Ulster University industry project (BEN715)",
+    context: "MSc industry project with AECOM as industry partner (Ulster University)",
     period: "Feb – May 2025",
     role: "Project lead (individual): scoping with AECOM, Revit modelling, ML, dashboards",
     summary:
@@ -541,7 +539,6 @@ export const projects: Project[] = [
       { value: "70.0%", label: "VGG16 crack classifier", context: "saved run, 30 test images · 89.69% in the submitted report", source: "MSc\\BEN-715-IND\\crack_project\\01-Submit\\ML\\ML2.ipynb; report §VI" },
       { value: "36.67%", label: "Baseline custom CNN", context: "first attempt: over-fitted", source: "same" },
       { value: "0.3 mm", label: "EN 1992 w_max threshold used", context: "Table 7.1N, exposure XC2", source: "same §III.B" },
-      { value: "80%", label: "Module mark", context: "BEN715 Industry Project", source: "CV\\CERTIFICATES\\MSC\\MSc_Transcript.pdf" },
     ],
     charts: [],
     results: [
@@ -578,7 +575,7 @@ export const projects: Project[] = [
     title: "BIM coordination & automation: The Brinell Building",
     shortTitle: "Brinell Building BIM",
     category: "BIM · ISO 19650 · Coordination",
-    context: "MSc Building Information Modelling module (BEN714), team project",
+    context: "MSc BIM team project (Ulster University)",
     period: "Sep 2024 – Jan 2025",
     role: "BIM Coordinator and structural modeller",
     summary:
@@ -595,7 +592,7 @@ export const projects: Project[] = [
     ],
     whatIDid: [
       "Converted the PDF general arrangements (basement to level 7, plus elevations) to AutoCAD, and modelled the structure in Revit.",
-      "Coordinated ARC/STR/MEP models under a structured naming convention (e.g. BRN-UU-BEN714-BIM-M3-STR-DD-002) and ran clash detection in Navisworks.",
+      "Coordinated ARC/STR/MEP models under a structured naming convention (project-originator-volume-level-type-role-number) and ran clash detection in Navisworks.",
       "Automated parameters, schedules and exports with Dynamo and pyRevit, and built a Power BI dashboard for model progress and QA.",
       "Contributed to the BEP against EIR templates (CIC BIM Protocol, CPIx pre-contract BEP), and to the cost plan and programme.",
     ],
@@ -610,7 +607,6 @@ export const projects: Project[] = [
     metrics: [
       { value: "3", label: "Federated discipline models", context: "architecture · structure · MEP", source: "MSc\\BEN-714\\01-PROJECT\\00-Final\\*.rvt" },
       { value: "B1–L7", label: "Levels rebuilt from PDF", context: "plus street elevations", source: "MSc\\BEN-714\\01-PROJECT\\02-PDF TO CAD\\*.dwg" },
-      { value: "73%", label: "Module mark", context: "BEN714 Building Information Modelling", source: "CV\\CERTIFICATES\\MSC\\MSc_Transcript.pdf" },
     ],
     charts: [],
     results: [

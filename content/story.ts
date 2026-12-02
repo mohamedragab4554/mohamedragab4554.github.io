@@ -150,10 +150,10 @@ export const programme: { start: number; end: number; bars: Bar[] } = {
     { lane: "Engineering", label: "DME", side: "left", from: 2023.5, to: 2023.6, detail: "Planning internship: Primavera P6, BOQ" },
     { lane: "Engineering", label: "National Consulting Engineers", short: "NCE", side: "in", from: 2023.7, to: 2024.7, detail: "115+ structural & façade design packages" },
     { lane: "AI & digital", label: "Brinell BIM", side: "left", row: 0, from: 2024.7, to: 2025.05, detail: "Federated Revit models, clash detection, Power BI", href: "/projects/brinell-building-bim/" },
-    { lane: "AI & digital", label: "AECOM × Ulster", side: "left", row: 1, from: 2025.1, to: 2025.4, detail: "Crack detection → Revit → Power BI · 80%", href: "/projects/water-tank-digital-twin/" },
+    { lane: "AI & digital", label: "AECOM MSc project", side: "left", row: 1, from: 2025.1, to: 2025.4, detail: "Crack detection → Revit → Power BI", href: "/projects/water-tank-digital-twin/" },
     { lane: "AI & digital", label: "Dissertation", side: "left", row: 2, from: 2025.4, to: 2025.7, detail: "YOLO vs U-Net multi-defect detection, field validated", href: "/projects/concrete-defect-detection/" },
     { lane: "AI & digital", label: "AECAI · CTO", side: "left", row: 0, from: 2025.92, to: NOW, detail: "Inspection AI platform, model to product", href: "/projects/aecai-inspection-platform/" },
-    { lane: "AI & digital", label: "AGECS R&D", from: 2026.25, to: NOW, detail: "CAD-to-BIM drawing AI and Scan-to-BIM", href: "/projects/structural-drawing-understanding/", row: 1, side: "left" },
+    { lane: "AI & digital", label: "R&D (remote)", from: 2026.25, to: NOW, detail: "CAD-to-BIM drawing AI and Scan-to-BIM", href: "/projects/structural-drawing-understanding/", row: 1, side: "left" },
   ],
 };
 
@@ -176,11 +176,10 @@ export const showcase: ShowcaseLane[] = [
     key: "bim",
     tab: "BIM models & coordination",
     title: "Federated Revit models, clash-checked in Navisworks.",
-    body: "The Brinell Building (BEN714): architecture, structure and MEP modelled in Revit from 2D PDF drawings, basement to level 7, then federated and clash-checked in Navisworks. Files follow an ISO 19650-style naming convention, and the project was run against EIR and BEP templates.",
+    body: "The Brinell Building (MSc team project): architecture, structure and MEP modelled in Revit from 2D PDF drawings, basement to level 7, then federated and clash-checked in Navisworks. Files follow an ISO 19650-style naming convention, and the project was run against EIR and BEP templates.",
     facts: [
       { value: "3", label: "Federated discipline models" },
       { value: "B1–L7", label: "Levels rebuilt from PDF" },
-      { value: "73%", label: "Module mark (BEN714)" },
     ],
     images: [
       { src: "/images/brinell/revit-exterior.webp", alt: "Rendered Revit 3D view of a multi-storey office building with a glazed façade", caption: "Architectural model in Revit.", width: 561, height: 422 },
@@ -195,11 +194,10 @@ export const showcase: ShowcaseLane[] = [
     key: "dash",
     tab: "Dashboards & digital twins",
     title: "Power BI, with the 3D model inside the report.",
-    body: "For the AECOM × Ulster project, each detected crack is classified against the EN 1992-1-1 width limit and listed with a recommended action beside an embedded 3D Revit view. For the Brinell Building, a Power BI dashboard summarises model quantities next to the 3D model.",
+    body: "For the MSc project with AECOM, each detected crack is classified against the EN 1992-1-1 width limit and listed with a recommended action beside an embedded 3D Revit view. For the Brinell Building, a Power BI dashboard summarises model quantities next to the 3D model.",
     facts: [
       { value: "0.3 mm", label: "EN 1992 w_max used to flag repairs" },
       { value: "36.7→70%", label: "Crack classifier: CNN → VGG16" },
-      { value: "80%", label: "Module mark (BEN715)" },
     ],
     images: [
       { src: "/images/aecom/powerbi-3d.webp", alt: "Power BI report with a 3D tank view, a crack table with maintenance recommendations and a gauge", caption: "Crack register beside the 3D Revit model of the tank.", width: 1485, height: 702 },

@@ -112,7 +112,7 @@ export const level3: Block[] = [
     k: "Standards & collaboration",
     title: "ISO 19650 information management",
     body: "Federated architecture, structure and MEP models under an ISO 19650-style naming convention, EIR and BEP templates, and clash detection in Navisworks.",
-    proof: "BIM Level 2 delivery, Brinell Building (73%)",
+    proof: "BIM Level 2 delivery, Brinell Building",
     href: "/projects/brinell-building-bim/", hrefLabel: "Brinell Building", accent: "#E0C36A",
   },
 ];
