@@ -32,14 +32,14 @@ Every image and data file is a real input, output or screenshot from my own proj
 | `/images/aecai/inspection-form.webp` | AECAI\04-campaign\AECAI APP\5.png |
 | `/images/aecai/ai-scan.webp` | AECAI\04-campaign\AECAI APP\6.png |
 | `/images/aecai/form-builder.webp` | AECAI\04-campaign\AECAI APP\3.png |
-| `/images/drawings/pred-batch-0.webp` | AECAI\AGECS\06-structural elements detection\AGECS\AGECS\outputs\training_runs\beam_wall_seg_v1\val_batch0_pred.jpg |
+| `/images/drawings/pred-batch-0.webp` | AECAI\RND_WORK\06-structural elements detection\RND_WORK\RND_WORK\outputs\training_runs\beam_wall_seg_v1\val_batch0_pred.jpg |
 | `/images/drawings/pred-batch-1.webp` | ...\beam_wall_seg_v1\val_batch1_pred.jpg |
 | `/images/drawings/pred-batch-2.webp` | ...\beam_wall_seg_v1\val_batch2_pred.jpg |
 | `/images/drawings/confusion.webp` | ...\beam_wall_seg_v1\confusion_matrix_normalized.png |
-| `/images/scan/pointnet-seg.webp` | AECAI\AGECS\02-Scan_to_BIM\01-structural elements\2026-06-08_hospital-synthetic-bimstruct3d\results\figures\02_segmentation_3d.png |
+| `/images/scan/pointnet-seg.webp` | AECAI\RND_WORK\02-Scan_to_BIM\01-structural elements\2026-06-08_hospital-synthetic-bimstruct3d\results\figures\02_segmentation_3d.png |
 | `/images/scan/raw-vs-labeled.webp` | ...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png |
 | `/images/scan/per-class.webp` | ...\hospital-synthetic-bimstruct3d\results\figures\vis_per_class_isolated.png |
-| `/images/scan/kladno-slab-classification.webp` | AECAI\AGECS\02-Scan_to_BIM\01-structural elements\2026-08-06_kladno-station\outputs\comparison_images\arch_level0_classification.png |
+| `/images/scan/kladno-slab-classification.webp` | AECAI\RND_WORK\02-Scan_to_BIM\01-structural elements\2026-08-06_kladno-station\outputs\comparison_images\arch_level0_classification.png |
 | `/images/scan/site-structural-plan.webp` | ...\2026-09-01_<client>\PIPELINE_ARCHITECTURE.html (embedded figure; title and coordinates cropped) |
 | `/images/scan/shoring-rejection.webp` | ...\2026-09-01_<client>\PIPELINE_ARCHITECTURE.html (embedded figure; coordinates cropped) |
 | `/images/profile/headshot.webp` | CV\x\me.jpeg |
@@ -63,8 +63,8 @@ Every image and data file is a real input, output or screenshot from my own proj
 | `/images/inference/20250220_100459_unet.webp` | AECAI\v11n vs. v11x vs. v8x\{real life images|crack_detection_outputs_v11x|crack_detection_outputs_unet|multiclass_segmentation_output|crack_detection_outputs_unet\masks} · 20250220_100459 (unet) |
 | `/images/inference/20250220_100459_multi.webp` | AECAI\v11n vs. v11x vs. v8x\{real life images|crack_detection_outputs_v11x|crack_detection_outputs_unet|multiclass_segmentation_output|crack_detection_outputs_unet\masks} · 20250220_100459 (multi) |
 | `/images/inference/20250220_100459_mask.webp` | AECAI\v11n vs. v11x vs. v8x\{real life images|crack_detection_outputs_v11x|crack_detection_outputs_unet|multiclass_segmentation_output|crack_detection_outputs_unet\masks} · 20250220_100459 (mask) |
-| `/images/compare/drawings-labels.webp` | AECAI\AGECS\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_labels.jpg |
-| `/images/compare/drawings-pred.webp` | AECAI\AGECS\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_pred.jpg |
+| `/images/compare/drawings-labels.webp` | AECAI\RND_WORK\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_labels.jpg |
+| `/images/compare/drawings-pred.webp` | AECAI\RND_WORK\06-structural elements detection\...\beam_wall_seg_v1\val_batch1_pred.jpg |
 | `/images/compare/scan-raw.webp` | ...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png (left half) |
 | `/images/compare/scan-labelled.webp` | ...\hospital-synthetic-bimstruct3d\results\figures\vis_raw_vs_labeled.png (right half) |
 | `/images/compare/tank-crack-image.webp` | AECAI\Aecom\MASK-RCNN.png (bottom-left) |
