@@ -173,7 +173,7 @@ vec3 p=iC+vec3(0.,lf,0.)+vec3(position.x*iS.x,.004,position.z*iS.y)*(1.+.8*(1.-k
   const labelDefs = picks.map((e) => {
     const rej = e.k === "pile" && e.plan !== 0;
     const el = document.createElement("div"); el.className = "hv-lbl"; el.style.background = rej ? "#FF7A7A" : COL[e.k];
-    el.innerHTML = rej ? `<span class="hv-tag">AI detected · ${e.score.toFixed(2)}</span>Pile → rejected<small>not on foundation plan</small>` : `<span class="hv-tag">AI detected · ${e.score.toFixed(2)}</span>${NAME[e.k]}`;
+    el.innerHTML = rej ? `<span class="hv-tag">Found by AI · ${Math.round(e.score * 100)}% sure</span>Pile → rejected<small>piles belong on the foundation plan</small>` : `<span class="hv-tag">Found by AI · ${Math.round(e.score * 100)}% sure</span>${NAME[e.k]}`;
     labelsEl.appendChild(el);
     const at3 = e.use3d ? toV(e.c[0], e.c[1] + (e.grow === "down" ? -e.s[1] / 2 : e.s[1] / 2), e.c[2]) : null;
     return { e, el, rej, at: toV(e.fx, e.plan * SH + 0.05, e.fz), p: e.plan, at3, built: false };
@@ -204,7 +204,7 @@ vec3 p=iC+vec3(0.,lf,0.)+vec3(position.x*iS.x,.004,position.z*iS.y)*(1.+.8*(1.-k
     const key = si + "|" + done;
     if (key !== hudKey) {
       hudKey = key; hudStage.textContent = CAD.STAGES[si].k + " " + CAD.STAGES[si].t;
-      hudMsg.textContent = done ? "3D model built from the model's own detections. Hover an element to inspect it." : CAD.STAGES[si].msg;
+      hudMsg.textContent = done ? "3D model built only from what the AI found. Hover a part to see where it came from." : CAD.STAGES[si].msg;
       hudEl.classList.toggle("ai-on", si >= 1); hudEl.classList.toggle("ai-run", si === 1 && !RM);
     }
     let det = 0;
@@ -243,8 +243,8 @@ vec3 p=iC+vec3(0.,lf,0.)+vec3(position.x*iS.x,.004,position.z*iS.y)*(1.+.8*(1.-k
     hovered = e;
     if (e) {
       e.mesh.setColorAt(e.inst, e.base.clone().lerp(hl, 0.5)); e.mesh.instanceColor!.needsUpdate = true;
-      const src = e.k === "slab" ? `<span class="hv-ai">${e.note}</span>` : `<span class="hv-ai">AI: segmented on the ${e.lvl.toLowerCase()} plan · confidence ${e.score.toFixed(2)}</span>`;
-      tip.innerHTML = `<b>${IFC[e.k]}</b> · ${e.id}<br>${e.lvl}<br>${src}`;
+      const src = e.k === "slab" ? `<span class="hv-ai">${e.note}</span>` : `<span class="hv-ai">Found by AI on the ${e.lvl.toLowerCase()} plan · ${Math.round(e.score * 100)}% sure</span>`;
+      tip.innerHTML = `<b>${e.id}</b> · BIM type ${IFC[e.k]}<br>${e.lvl}<br>${src}`;
     }
     tip.classList.toggle("on", !!e);
   };
@@ -289,7 +289,7 @@ vec3 p=iC+vec3(0.,lf,0.)+vec3(position.x*iS.x,.004,position.z*iS.y)*(1.+.8*(1.-k
       const built = !!L.at3 && t >= L.e.g0 + 0.45;
       if (built !== L.built) {
         L.built = built;
-        if (built) L.el.innerHTML = `<span class="hv-tag">AI → BIM · ${L.e.score.toFixed(2)}</span>${IFC[L.e.k]}`;
+        if (built) L.el.innerHTML = `<span class="hv-tag">Placed in 3D from the AI</span>${NAME[L.e.k]}`;
         L.el.style.transform = built && L.e.grow === "down" ? "translate(-50%,35%)" : "";
       }
       const show = t >= L.e.td + 0.1 && !(L.rej && t >= CAD.BUILD[1] + 0.3) && !(L.e.k === "opening" && built);

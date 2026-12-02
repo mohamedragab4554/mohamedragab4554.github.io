@@ -71,13 +71,13 @@ export default function CadVisual({ eager = false }: { eager?: boolean }) {
           </svg>
           <div>
             <b>My trained AI model</b>
-            <span>YOLOv8-seg, 8 classes, trained on 21,009 labelled plan tiles</span>
-            <span className="hv-io">Fed: 3 plans of held-out test building BLD-09</span>
+            <span>Trained on 21,009 labelled drawing tiles (YOLOv8-seg)</span>
+            <span className="hv-io">Never saw this building during training</span>
           </div>
         </div>
         <ul data-h="list" />
       </div>
-      <p className="hv-note">Real plans (public BLD-ST dataset) and real model predictions. Plans stacked one storey apart; the 3D is a simple extrusion of the detections.</p>
+      <p className="hv-note">Real public test plans (BLD-ST) and real AI results. The 3D view is built only from what the AI found on the plans.</p>
       <div data-h="tip" className="hv-tip" aria-hidden="true" />
       <div className="hv-bar">
         <div data-h="chips" className="hv-chips" />

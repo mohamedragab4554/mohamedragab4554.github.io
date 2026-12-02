@@ -1,11 +1,11 @@
 /**
  * Real CAD-to-BIM data: three structural plans of BLD_09 (the held-out TEST building of
- * the AGECS 8-class model, never seen in training) and the model's own instance-segmentation
+ * my 8-class model, never seen in training) and the model's own instance-segmentation
  * predictions on them (YOLOv8-seg, 640 px tiles, 192 px overlap, conf 0.40, NMS 0.45).
  * Source: public BLD-ST structural plan dataset. Detections come from
  * outputs/training_runs/beam_wall_seg_v1/weights/best.pt, run for this site on 28 Sep 2026.
  *
- * The 3D build is a simple extrusion of those detections (not the AGECS CAD export):
+ * The 3D build is a simple extrusion of those detections (not a CAD export):
  * plans are stacked one storey apart, beam depth and pile length are nominal.
  */
 
@@ -25,8 +25,8 @@ export const CAD = {
   S: 0.16, // metres → scene units
   STAGES: [
     { k: "01", t: "Plans", sh: "Plans", start: 0, msg: "Three real structural plans of a test building the model never saw in training." },
-    { k: "02", t: "AI detect", sh: "Detect", start: 0.4, msg: "My trained model segments every pile, beam, column, wall and opening on each plan." },
-    { k: "03", t: "Build 3D", sh: "Build", start: 1.9, msg: "The detections are extruded level by level into a 3D structural model." },
+    { k: "02", t: "AI detect", sh: "Detect", start: 0.4, msg: "My trained AI model finds every pile, beam, column, wall and opening on each plan." },
+    { k: "03", t: "Build 3D", sh: "Build", start: 1.9, msg: "Everything the AI found is placed in 3D, level by level." },
   ],
   END: 4.6,
   DET: [0.4, 0.75, 1.1],
