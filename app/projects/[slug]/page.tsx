@@ -15,6 +15,7 @@ import CompareSlider from "@/components/CompareSlider";
 import InferenceViewer from "@/components/InferenceViewer";
 import ArchitectureDiagram from "@/components/ArchitectureDiagram";
 import CadVisual from "@/components/cad/CadVisual";
+import LlmDemo from "@/components/LlmDemo";
 import ScanVisual from "@/components/scan/ScanVisual";
 
 export function generateStaticParams() {
@@ -24,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  return p ? { title: p.title, description: p.summary, openGraph: { images: [p.hero.src] } } : {};
+  return p ? { title: p.title, description: p.summary, openGraph: { images: [p.hero.src.endsWith(".svg") ? "/images/og.jpg" : p.hero.src] } } : {};
 }
 
 const CHAPTERS = [
@@ -68,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const acc = accents[p.slug];
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
-  const context = profile.showEmployerNames ? p.context : p.context.replace(/AGECS/g, "Construction-tech R&D firm");
+  const context = p.context;
   const industryOk = profile.useIndustryPhotos || p.slug !== "concrete-defect-detection";
   const gallery = industryOk ? p.gallery : p.gallery.filter((g) => g.src.includes("val-batch") || g.src.includes("loss"));
   const pairs = compares[p.slug] ?? [];
@@ -84,7 +85,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="container-page relative grid gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:items-center">
           <div>
             <nav aria-label="Breadcrumb" className="font-mono text-[11px] text-white/55">
-              <Link href="/#work" className="hover:text-white">Selected work</Link> <span aria-hidden>/</span> {String(idx + 1).padStart(2, "0")} of {String(projects.length).padStart(2, "0")}
+              <Link href="/#work" className="hover:text-white">Projects</Link> <span aria-hidden>/</span> {String(idx + 1).padStart(2, "0")} of {String(projects.length).padStart(2, "0")}
             </nav>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: acc.onDark }}>{p.category}</p>
             <h1 className="mt-3 text-[2.3rem] leading-[1.05] sm:text-5xl lg:text-[3.4rem]">{p.title}</h1>
@@ -107,7 +108,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <figure className="relative">
             <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0F1C2E] shadow-[0_40px_80px_-40px_rgba(0,0,0,.8)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.hero.src} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} className="max-h-[440px] w-full object-cover" fetchPriority="high" />
+              <img src={p.hero.src} alt={p.hero.alt} width={p.hero.width} height={p.hero.height} className={`max-h-[440px] w-full ${p.heroFit === "contain" ? "object-contain" : "object-cover"}`} fetchPriority="high" />
             </div>
             <figcaption className="mt-2 text-[12.5px] text-white/55">{p.hero.caption}</figcaption>
           </figure>
@@ -118,13 +119,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {p.metrics.map((m) => (
               <div key={m.label} className="bg-[#0C1626] p-5" title={`Source: ${cite(m.source)}`}>
                 <dd className="text-[1.7rem] font-semibold leading-none tracking-tight"><CountUp value={m.value} /></dd>
-                <dt className="mt-2.5 text-[13px] font-medium text-white/90">{m.label}</dt>
-                {m.context ? <dd className="mt-1 font-mono text-[10.5px] leading-snug text-white/50">{m.context}</dd> : null}
+                <dt className="mt-2.5 text-[14px] font-medium text-white/90">{m.label}</dt>
+                {m.context ? <dd className="mt-1 text-[12.5px] leading-snug text-white/65">{m.context}</dd> : null}
               </div>
             ))}
           </dl>
         </div>
       </header>
+
+      {p.slug === "local-llm-drawing-reader" ? (
+        <section className="relative bg-[#08101D] py-14 text-white sm:py-16" aria-labelledby="llm-h">
+          <div className="container-page">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: acc.onDark }}>See what it does</p>
+            <h2 id="llm-h" className="mt-2 max-w-3xl text-[1.8rem] leading-tight sm:text-[2.2rem]">Ask it about a drawing, get an answer, or an honest &ldquo;I can&rsquo;t read this&rdquo;.</h2>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-white/80">Engineers ask about a spot on a sheet. The fine-tuned model answers. It got 59 of 61 such test questions right, against 34 for the same model before I fine-tuned it.</p>
+            <div className="mt-8"><LlmDemo /></div>
+          </div>
+        </section>
+      ) : null}
 
       <StoryNav chapters={CHAPTERS} accent={acc.onLight} title={p.shortTitle} />
 
@@ -184,19 +196,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: acc.onDark }}>CAD-to-BIM</p>
               <h2 id="cad-h" className="mt-2 max-w-3xl text-[1.8rem] leading-tight sm:text-[2.2rem]">Three plans in, one 3D model out.</h2>
               <p className="mt-3 max-w-2xl text-[15px] text-white/70">The AI reads the foundation, level 1 and roof plans, detects each structural element, and the detections are built level by level on top of the plans.</p>
-            </Reveal>
-            <div className="relative mt-8 h-[470px] sm:h-[540px] lg:h-[620px]"><CadVisual /></div>
-          </div>
-        </section>
-      ) : null}
-
-      {p.slug === "local-llm-drawing-reader" ? (
-        <section className="relative bg-[#08101D] py-16 text-white sm:py-20" aria-labelledby="llm-h">
-          <div className="container-page">
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: acc.onDark }}>Drawings in, building out</p>
-              <h2 id="llm-h" className="mt-2 max-w-3xl text-[1.8rem] leading-tight sm:text-[2.2rem]">The pipeline the language model works inside.</h2>
-              <p className="mt-3 max-w-2xl text-[15px] text-white/70">The trained vision model finds every pile, beam, column and wall on the plans and builds them level by level into 3D. The fine-tuned language model then reads what vision cannot measure: grid labels, levels, tags and title blocks.</p>
             </Reveal>
             <div className="relative mt-8 h-[470px] sm:h-[540px] lg:h-[620px]"><CadVisual /></div>
           </div>
