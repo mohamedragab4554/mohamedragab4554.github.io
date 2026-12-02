@@ -27,13 +27,17 @@ export default function AboutPage() {
             </p>
             <p>
               I moved to Belfast for an MSc in Digital Construction Analytics and BIM at Ulster University and graduated with
-              Distinction. My industry project with AECOM linked crack detection to a Revit model and Power BI. My dissertation benchmarked
+              Distinction. My MSc industry project, set by AECOM, linked crack detection to a Revit model and Power BI. My dissertation benchmarked
               YOLO, U-Net and FPN models for concrete defects and then tested them on real site imagery from an industry partner.
             </p>
             <p>
-              I am CTO of AECAI, an AI-assisted structural inspection platform, and I carry out R&D at
-              {profile.showEmployerNames ? " AGECS" : " a construction-technology firm"} on CAD-to-BIM drawing AI, Scan-to-BIM and a private language model that reads structural drawings. The common thread
-              is turning photos, drawings and scans into engineering data that people can trust and act on.
+              Today I am CTO of AECAI, a start-up building an AI-assisted structural inspection platform, and I also do part-time
+              remote R&amp;D for a construction-technology company on drawing AI, Scan-to-BIM and a private language model that reads
+              structural drawings. The common thread is turning photos, drawings and scans into engineering data that people can trust
+              and act on.
+            </p>
+            <p className="font-medium text-ink">
+              I am now looking for a full-time role as an AI engineer, AI solution engineer or digital construction engineer.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
