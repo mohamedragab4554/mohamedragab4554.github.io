@@ -31,12 +31,41 @@ const display = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
+const DESC =
+  "Mohamed Ragab, civil and structural engineer and AI engineer: computer vision for concrete defects, a fine-tuned language model that reads structural drawings, AI agents, BIM and digital twins. MSc (Distinction) in Digital Construction and BIM.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(profile.siteUrl),
   title: { default: `${profile.name}: ${profile.title}`, template: `%s · ${profile.name}` },
-  description:
-    "Mohamed Ragab, AI & Digital Construction Engineer: structural engineering, BIM and computer vision applied to inspection, structural drawings, Scan-to-BIM and digital twins. Every metric traced to its source.",
-  openGraph: { title: `${profile.name}: ${profile.title}`, description: profile.headline, type: "website", images: ["/images/aecai/photos-cv.webp"] },
+  description: DESC,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: `${profile.name}: ${profile.title}`,
+    description: profile.headline,
+    type: "website",
+    url: profile.siteUrl,
+    siteName: profile.name,
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630, alt: "Site photo with cracks marked by Mohamed Ragab's AI model" }],
+  },
+  twitter: { card: "summary_large_image", title: `${profile.name}: ${profile.title}`, description: profile.headline, images: ["/images/og.jpg"] },
   icons: { icon: "/favicon.svg" },
+};
+
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.title,
+  description: DESC,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.linkedin, profile.github],
+  address: [
+    { "@type": "PostalAddress", addressLocality: "Belfast", addressCountry: "GB" },
+    { "@type": "PostalAddress", addressLocality: "Cairo", addressCountry: "EG" },
+  ],
+  alumniOf: [{ "@type": "CollegeOrUniversity", name: "Ulster University" }],
+  knowsAbout: ["Computer vision", "Large language models", "LLM fine-tuning", "AI agents", "Python", "PyTorch", "BIM", "Revit", "IFC", "Digital twins", "Structural engineering"],
 };
 
 export const viewport: Viewport = { themeColor: "#0A1220", width: "device-width", initialScale: 1, viewportFit: "cover" };
@@ -51,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.motion='ok'}catch(e){}",
           }}
         />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }} />
       </head>
       <body className="min-h-screen font-sans">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2 focus:shadow-card">
