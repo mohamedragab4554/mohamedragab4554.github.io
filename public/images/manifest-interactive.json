@@ -123,13 +123,13 @@
   "file": "/images/compare/drawings-labels.webp",
   "width": 1100,
   "height": 1100,
-  "source": "AECAI\\AGECS\\06-structural elements detection\\...\\beam_wall_seg_v1\\val_batch1_labels.jpg"
+  "source": "R&D\\06-structural elements detection\\...\\beam_wall_seg_v1\\val_batch1_labels.jpg"
  },
  {
   "file": "/images/compare/drawings-pred.webp",
   "width": 1100,
   "height": 1100,
-  "source": "AECAI\\AGECS\\06-structural elements detection\\...\\beam_wall_seg_v1\\val_batch1_pred.jpg"
+  "source": "R&D\\06-structural elements detection\\...\\beam_wall_seg_v1\\val_batch1_pred.jpg"
  },
  {
   "file": "/images/compare/scan-raw.webp",
