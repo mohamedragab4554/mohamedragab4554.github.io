@@ -13,7 +13,7 @@ import InferenceViewer from "@/components/InferenceViewer";
 import WorkCard from "@/components/WorkCard";
 import Programme from "@/components/Programme";
 import Showcase from "@/components/Showcase";
-import CadVisual from "@/components/cad/CadVisual";
+import MosqueVisual from "@/components/model/MosqueVisual";
 import ScanVisual from "@/components/scan/ScanVisual";
 import Lifecycle from "@/components/Lifecycle";
 import { aiStats, level3, twinLoop } from "@/content/ai";
@@ -53,8 +53,8 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative -mx-4 h-[470px] sm:mx-0 sm:h-[500px] lg:-mr-16 lg:h-[590px]">
-            <CadVisual eager />
+          <div className="relative -mx-4 h-[470px] sm:mx-0 sm:h-[520px] lg:-mr-10 lg:h-[600px]">
+            <MosqueVisual />
           </div>
         </div>
 
