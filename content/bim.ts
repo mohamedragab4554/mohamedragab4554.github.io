@@ -99,7 +99,7 @@ export const bimCards: BimCard[] = [
 export const cadSteps = [
   { n: "1", title: "The drawing", body: "A normal 2D foundation plan, the kind engineers receive every day as a PDF or CAD file.", img: "/images/cad/plan0-drawing.webp", alt: "2D structural foundation plan" },
   { n: "2", title: "The AI finds every element", body: "My trained model outlines each pile, beam, column and wall. Nobody traces anything by hand.", img: "/images/cad/plan0-ai.webp", alt: "The same plan with piles, beams, columns and walls outlined in colour" },
-  { n: "3", title: "A 3D model, level by level", body: "What the AI found becomes BIM elements (IfcPile, IfcBeam, IfcColumn, IfcWall), stacked plan by plan.", img: "/images/cad/model-d.webp", alt: "3D structural model built from the detections" },
+  { n: "3", title: "A full BIM model, on a real project", body: "The same pipeline on a real project: 1,066 members, from footings to two minarets, as BIM elements that open in Revit. Name and location withheld.", img: "/images/model/structure-still.webp", alt: "3D structural BIM model of a real project with two minarets, built from its 2D drawings" },
 ];
 export const cadLegend: [string, string][] = [["#C81E6E", "Piles (40)"], ["#3B63DE", "Beams (48)"], ["#EB7814", "Columns (24)"], ["#8246D2", "Walls (2)"]];
 export const cadFacts: [string, string][] = [
