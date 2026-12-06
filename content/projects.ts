@@ -324,11 +324,11 @@ export const projects: Project[] = [
     summary:
       "Detecting and segmenting columns, beams, walls, openings and piles on structural plans, so that 2D drawings become structured element data for CAD-to-BIM modelling.",
     hero: {
-      src: "/images/drawings/pred-batch-1.webp",
-      alt: "Grid of floor-plan tiles with predicted structural element masks in yellow, blue and cyan",
-      caption: "8-class model predictions on validation tiles from public floor-plan datasets.",
-      width: 1200,
-      height: 1200,
+      src: "/images/cad/plan1-ai.webp",
+      alt: "A full structural floor plan with every beam, column and wall outlined in colour by the AI",
+      caption: "What the AI found on a full floor plan of a test building it never saw in training: beams in blue, columns in orange, walls in purple (public BLD-ST dataset).",
+      width: 960,
+      height: 552,
     },
     challenge: [
       "Structural sheets are huge (up to 15,000 × 12,000 px). Elements are thin and repetitive, and they are easily confused with text, hatching and dimension lines.",
@@ -398,8 +398,7 @@ export const projects: Project[] = [
       "Shows production habits: leakage-safe splits, verified data provenance, reproducible notebooks and documented failure modes.",
     ],
     gallery: [
-      { src: "/images/drawings/pred-batch-0.webp", alt: "Architectural floor plan tiles with wall and column masks", caption: "Predictions on architectural plans (public datasets).", width: 1200, height: 1200 },
-      { src: "/images/drawings/pred-batch-2.webp", alt: "Close-up tiles with column and wall masks next to dimension text", caption: "Close tiles: columns and walls separated from dimension text.", width: 1200, height: 1200 },
+      { src: "/images/cad/plan0-ai.webp", alt: "Foundation plan with 40 piles, 48 beams, 24 columns and 2 walls outlined by the AI", caption: "Foundation plan: 40 piles, 48 beams, 24 columns and 2 walls found by the AI.", width: 960, height: 552, wide: true },
       { src: "/images/drawings/confusion.webp", alt: "Normalised confusion matrix for eight structural classes", caption: "Normalised confusion matrix (validation).", width: 1300, height: 975 },
     ],
     honestNotes: [

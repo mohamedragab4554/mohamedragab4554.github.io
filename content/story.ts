@@ -69,10 +69,10 @@ export const inputs: Record<string, InputItem[]> = {
 export const compares: Record<string, ComparePair[]> = {
   "structural-drawing-understanding": [
     {
-      before: { src: "/images/compare/drawings-labels.webp", label: "Ground truth" },
-      after: { src: "/images/compare/drawings-pred.webp", label: "Model prediction" },
-      width: 1100, height: 1100,
-      caption: "Validation tiles from public floor-plan datasets: annotated elements vs the 8-class model's masks. Drag to compare.",
+      before: { src: "/images/cad/plan0-drawing.webp", label: "The drawing" },
+      after: { src: "/images/cad/plan0-ai.webp", label: "What the AI found" },
+      width: 960, height: 552,
+      caption: "A foundation plan of a test building the model never saw in training, and every pile, beam, column and wall my AI found on it. Drag to compare.",
     },
   ],
   "scan-to-bim": [

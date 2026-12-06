@@ -4,16 +4,17 @@
  */
 export const profile = {
   name: "Mohamed Ragab",
-  title: "AI Engineer for Construction",
+  title: "AI & BIM Engineer for Construction",
   discipline: "Structural engineering · BIM · Computer vision",
-  headline: "I build AI that inspects concrete and reads structural drawings.",
+  headline: "I build AI and BIM tools that inspect concrete, read drawings and work inside Revit.",
   intro:
-    "Civil and structural engineer with an MSc (Distinction) in Digital Construction and BIM. I train computer-vision and language models on real site photos, drawings and laser scans, and connect the results to the BIM models engineers already use.",
+    "Civil and structural engineer with an MSc (Distinction) in Digital Construction and BIM. I model and coordinate in Revit and Navisworks to ISO 19650, write Revit add-ins and automation in C#, Dynamo and pyRevit, and train computer-vision and language models on real site photos, drawings and laser scans, then connect the results to the BIM models engineers already use.",
   roles: [
     "AI Engineer",
     "AI Solution Engineer",
     "Computer Vision Engineer",
     "Digital Construction / BIM Engineer",
+    "BIM Developer",
   ],
   email: "mohamedragab6770@gmail.com",
   linkedin: "https://www.linkedin.com/in/mohamed-ragab-278208199",
